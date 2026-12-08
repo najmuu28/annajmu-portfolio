@@ -10,8 +10,8 @@
 
   const THEME_STORAGE_KEY = "portfolio-theme";
   const THEME_COLORS = {
-    dark: "#050408",
-    light: "#f3f0ea",
+    dark: "#070607",
+    light: "#f7f5f4",
   };
 
   /* ------------------------------------------------------------------------

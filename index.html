@@ -1,216 +1,604 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Annajmu Tsaqieb | Graphic Designer and Junior Developer</title>
-  <meta name="description" content="Portfolio of Annajmu Tsaqieb, a graphic designer and junior developer from Indonesia. Poster design, photo editing, interface design and front-end development.">
-  <meta name="theme-color" content="#08070b">
+  <title>Annajmu Tsaqieb — Graphic Designer &amp; Junior Developer</title>
+  <meta name="description" content="Portfolio of Annajmu Tsaqieb, a graphic designer and junior developer from Indonesia crafting posters, color-graded photography, interfaces, and front-end web experiences.">
+  <meta name="theme-color" content="#050408">
+
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Annajmu Tsaqieb | Graphic Designer and Junior Developer">
-  <meta property="og:description" content="Poster design, photo editing, interface design and front-end development.">
-  <link rel="icon" href="data:,">
+  <meta property="og:title" content="Annajmu Tsaqieb — Graphic Designer &amp; Junior Developer">
+  <meta property="og:description" content="Poster design, photo editing, interface design, and front-end development.">
+
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%230b0b0c'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23f3f1ec' font-family='Georgia,serif' font-size='28'%3EA.T%3C/text%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
-  <script>document.documentElement.classList.add("js");</script>
+
+  <script>
+    (() => {
+      document.documentElement.classList.add("js");
+      try {
+        const saved = localStorage.getItem("portfolio-theme");
+        if (saved === "light" || saved === "dark") {
+          document.documentElement.dataset.theme = saved;
+        }
+      } catch (_) {}
+    })();
+  </script>
 </head>
 <body>
+  <div class="blackhole-bg" aria-hidden="true">
+    <div class="bh-field"></div>
+    <div class="bh-vortex"></div>
+    <div class="bh-stage">
+      <div class="bh-lensing"></div>
+      <div class="bh-disk">
+        <div class="bh-disk-swirl"></div>
+      </div>
+      <div class="bh-core"></div>
+      <div class="bh-disk bh-disk-front">
+        <div class="bh-disk-swirl"></div>
+      </div>
+    </div>
+  </div>
+
   <a class="skip-link" href="#main">Skip to content</a>
 
-  <header class="site-header">
-    <a class="brand" href="#home" aria-label="Annajmu Tsaqieb, back to top">ANNAJMU <span>TSAQIEB</span></a>
-    <nav class="nav" id="nav" aria-label="Main">
-      <a href="#about">About</a>
-      <a href="#work">Work</a>
-      <a href="#skills">Skills</a>
-      <a href="#contact">Contact</a>
-    </nav>
-    <button class="menu-toggle" id="menuToggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="nav">
-      <span aria-hidden="true"></span><span aria-hidden="true"></span>
-    </button>
+  <!-- =====================================================================
+       SITE HEADER
+       ===================================================================== -->
+  <header class="site-header" id="siteHeader">
+    <div class="header-inner container">
+      <a class="brand" href="#home" aria-label="Annajmu Tsaqieb, back to top">
+        <span class="brand-mark" aria-hidden="true">A.T</span>
+        <span class="brand-name">Annajmu Tsaqieb</span>
+      </a>
+
+      <nav class="nav" id="nav" aria-label="Primary navigation">
+        <a href="#about"><span class="nav-index" aria-hidden="true">01</span>About</a>
+        <a href="#work"><span class="nav-index" aria-hidden="true">02</span>Work</a>
+        <a href="#skills"><span class="nav-index" aria-hidden="true">03</span>Toolkit</a>
+        <a href="#contact"><span class="nav-index" aria-hidden="true">04</span>Contact</a>
+      </nav>
+
+      <div class="header-meta">
+        <span class="clock" id="localClock" aria-label="Local time in Indonesia">
+          <span class="clock-zone">ID · WIB</span>
+          <time id="clockTime">--:--</time>
+        </span>
+
+        <button
+          class="theme-toggle"
+          id="themeToggle"
+          type="button"
+          aria-label="Switch color theme"
+          aria-pressed="false"
+        >
+          <span class="theme-toggle-track" aria-hidden="true">
+            <span class="theme-toggle-thumb"></span>
+          </span>
+          <span class="theme-toggle-label" id="themeLabel">Dark</span>
+        </button>
+
+        <button
+          class="menu-toggle"
+          id="menuToggle"
+          type="button"
+          aria-label="Open navigation"
+          aria-expanded="false"
+          aria-controls="nav"
+        >
+          <span aria-hidden="true"></span>
+          <span aria-hidden="true"></span>
+        </button>
+      </div>
+    </div>
+    <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
   </header>
 
   <main id="main">
-    <section class="hero section-shell" id="home" aria-labelledby="hero-title">
-      <div class="hero-topline">
-        <span class="label">Portfolio 2026</span>
-        <span class="topline-center">Design meets code</span>
-        <span class="label">Indonesia</span>
-      </div>
-
-      <div class="hero-stage">
-        <div class="hero-word hero-word-top" aria-hidden="true">CREATIVE</div>
-        <div class="hero-word hero-word-bottom" aria-hidden="true">DIGITAL</div>
-
-        <div class="hero-copy">
-          <p class="kicker">Graphic designer and junior developer</p>
-          <h1 id="hero-title">Ideas made<br><em>visible.</em></h1>
-          <p class="hero-description">I'm Annajmu Tsaqieb. I design posters and interfaces, edit and color-grade photos, and build small websites with HTML, CSS and JavaScript.</p>
-          <div class="hero-actions">
-            <a class="button button-primary" href="#work">View selected work</a>
-            <a class="text-link" href="mailto:annajmu28@gmail.com">Email me</a>
-          </div>
+    <!-- ===================================================================
+         HERO — ARCHITECTURAL EDITORIAL COVER
+         =================================================================== -->
+    <section class="hero" id="home" aria-labelledby="hero-title">
+      <div class="container hero-container">
+        <div class="hero-bar">
+          <span class="mono-label">Portfolio — Edition 2026</span>
+          <span class="mono-label hero-bar-mid">Graphic Design &amp; Front-End</span>
+          <span class="mono-label hero-availability">
+            <span class="availability-mark" aria-hidden="true"></span>
+            Indonesia · Open to projects
+          </span>
         </div>
 
-        <div class="portrait-wrap">
-          <div class="portrait-orbit orbit-a" aria-hidden="true"></div>
-          <div class="portrait-orbit orbit-b" aria-hidden="true"></div>
-          <div class="portrait-card" id="portraitCard">
-            <span class="portrait-monogram" aria-hidden="true">A<span>.</span>T</span>
-            <img class="portrait-img" id="portraitImg" src="images/profile.jpg" alt="Portrait of Annajmu Tsaqieb" width="340" height="440" fetchpriority="high" decoding="async">
-            <div class="portrait-caption" aria-hidden="true"><span>Graphic<br>design</span><span>Web<br>development</span></div>
-          </div>
-          <p class="floating-note"><span class="status-dot" aria-hidden="true"></span>Open to projects</p>
-        </div>
-      </div>
+        <div class="hero-grid">
+          <div class="hero-primary">
+            <p class="eyebrow">Graphic designer &amp; junior developer</p>
+            <h1 id="hero-title" class="hero-title">
+              Ideas made<br><em>visible.</em>
+            </h1>
 
-      <div class="hero-footer" aria-hidden="true">
-        <span>Scroll</span>
-        <span class="scroll-line"></span>
-        <span class="hero-footer-right">Design · Develop</span>
-      </div>
-    </section>
+            <div class="hero-subgrid">
+              <p class="hero-description">
+                I'm Annajmu Tsaqieb. I design posters and digital interfaces, edit and color-grade photography, and build crisp web experiences with HTML, CSS, and JavaScript.
+              </p>
 
-    <section class="intro section-shell reveal" id="about" aria-labelledby="about-title">
-      <div class="section-index">01 / About</div>
-      <div class="intro-content">
-        <p class="eyebrow">A little introduction</p>
-        <h2 id="about-title">Curious by nature.<br><em>Creative by choice.</em></h2>
-        <p class="body-large">I'm a graphic designer who enjoys turning ideas into clear, memorable visuals. I'm also a junior programmer, learning how design and technology can work together.</p>
-        <p class="body-muted">From visual composition to lines of code, I believe good work comes from curiosity, practice, and a willingness to keep learning.</p>
-      </div>
-      <dl class="facts">
-        <div><dt>Based in</dt><dd>Indonesia</dd></div>
-        <div><dt>Design</dt><dd>Posters, photo editing, interfaces</dd></div>
-        <div><dt>Code</dt><dd>HTML, CSS, JavaScript, Python</dd></div>
-        <div><dt>Learning now</dt><dd>JavaScript</dd></div>
-      </dl>
-    </section>
-
-    <section class="work section-shell" id="work" aria-labelledby="work-title">
-      <div class="section-heading reveal">
-        <div>
-          <div class="section-index">02 / Work</div>
-          <h2 id="work-title">Areas of <em>practice.</em></h2>
-        </div>
-        <p class="heading-note">The kinds of work I do across design and development. Full case studies are coming soon.</p>
-      </div>
-
-      <div class="project-grid">
-        <article class="project-card card-wide reveal">
-          <div class="project-art art-editorial" aria-hidden="true">
-            <span class="editorial-big">FORM<br><i>&amp; feeling</i></span>
-            <span class="art-orb"></span>
-          </div>
-          <div class="project-meta">
-            <p class="project-tag">01 / Visual design</p>
-            <h3>Visual and Poster Design</h3>
-            <p>Composition, typography, and visual storytelling.</p>
-            <p class="project-foot"><span>Photoshop</span><span class="project-status">Case study coming soon</span></p>
-          </div>
-        </article>
-
-        <article class="project-card card-narrow reveal">
-          <div class="project-art art-photo" aria-hidden="true">
-            <div class="photo-sun"></div><div class="photo-horizon"></div>
-            <span class="photo-word">GOLDEN<br><i>HOUR</i></span>
-          </div>
-          <div class="project-meta">
-            <p class="project-tag">02 / Photography</p>
-            <h3>Photo and Color Editing</h3>
-            <p>Color grading and image refinement.</p>
-            <p class="project-foot"><span>Lightroom</span><span class="project-status">Case study coming soon</span></p>
-          </div>
-        </article>
-
-        <article class="project-card card-narrow reveal">
-          <div class="project-art art-ui" aria-hidden="true">
-            <div class="ui-window">
-              <div class="ui-bar"><i></i><i></i><i></i><span>studio.app</span></div>
-              <div class="ui-layout"><div class="ui-sidebar"></div><div class="ui-main"><b></b><b></b><div></div><div></div></div></div>
+              <div class="hero-actions">
+                <a class="btn btn-primary" href="#work">
+                  <span>View selected work</span>
+                  <span class="btn-arrow" aria-hidden="true">↓</span>
+                </a>
+                <a class="link-editorial" href="mailto:annajmu28@gmail.com">
+                  annajmu28@gmail.com
+                </a>
+              </div>
             </div>
           </div>
-          <div class="project-meta">
-            <p class="project-tag">03 / UI and UX</p>
-            <h3>Interface Exploration</h3>
-            <p>Simple, considered digital experiences.</p>
-            <p class="project-foot"><span>Figma</span><span class="project-status">Case study coming soon</span></p>
-          </div>
-        </article>
 
-        <article class="project-card card-wide reveal">
-          <div class="project-art art-code" aria-hidden="true">
-            <div class="code-lines"><b>01</b> <span>const</span> ideas = <em>"possibilities"</em>;<br><b>02</b> <span>function</span> create() {<br><b>03</b> &nbsp; return <i>somethingGood</i>;<br><b>04</b> }</div>
-          </div>
-          <div class="project-meta">
-            <p class="project-tag">04 / Development</p>
-            <h3>Web Development</h3>
-            <p>Learning by building and experimenting.</p>
-            <p class="project-foot"><span>HTML, CSS, JavaScript</span><span class="project-status">Case study coming soon</span></p>
-          </div>
-        </article>
+          <aside class="hero-visual" aria-label="Portrait frame">
+            <figure class="portrait-frame" id="portraitCard">
+              <span class="crop-mark crop-tl" aria-hidden="true"></span>
+              <span class="crop-mark crop-tr" aria-hidden="true"></span>
+              <span class="crop-mark crop-bl" aria-hidden="true"></span>
+              <span class="crop-mark crop-br" aria-hidden="true"></span>
+
+              <div class="portrait-canvas">
+                <div class="portrait-fallback" aria-hidden="true">
+                  <span class="fallback-rule"></span>
+                  <span class="fallback-monogram">A<em>.</em>T</span>
+                  <span class="fallback-meta">FIG. 01 — DESIGN / CODE</span>
+                </div>
+
+                <img
+                  class="portrait-img"
+                  id="portraitImg"
+                  src="images/profile.jpg"
+                  alt="Portrait of Annajmu Tsaqieb"
+                  width="420"
+                  height="540"
+                  fetchpriority="high"
+                  decoding="async"
+                >
+              </div>
+
+              <figcaption class="portrait-footer">
+                <span class="mono-label">Fig. 01</span>
+                <span class="mono-label">Posters · Photo · UI · Code</span>
+              </figcaption>
+            </figure>
+          </aside>
+        </div>
+
+        <div class="discipline-strip" aria-label="Areas of focus">
+          <a class="discipline-item" href="#practice-poster">
+            <span class="mono-label">01</span>
+            <span>Visual &amp; Poster Design</span>
+          </a>
+          <a class="discipline-item" href="#practice-photo">
+            <span class="mono-label">02</span>
+            <span>Photo &amp; Color Editing</span>
+          </a>
+          <a class="discipline-item" href="#practice-ui">
+            <span class="mono-label">03</span>
+            <span>Interface Exploration</span>
+          </a>
+          <a class="discipline-item" href="#practice-code">
+            <span class="mono-label">04</span>
+            <span>Web Development</span>
+          </a>
+        </div>
       </div>
     </section>
 
-    <section class="skills section-shell reveal" id="skills" aria-labelledby="skills-title">
-      <div class="section-index">03 / Toolkit</div>
-      <div class="skills-layout">
-        <div class="skills-heading">
+    <!-- ===================================================================
+         01 / ABOUT
+         =================================================================== -->
+    <section class="section about" id="about" aria-labelledby="about-title">
+      <div class="container section-grid">
+        <div class="section-rail reveal">
+          <span class="section-index">01 / About</span>
+          <p class="rail-note">Profile &amp; background</p>
+        </div>
+
+        <div class="section-body">
+          <div class="about-header reveal">
+            <p class="eyebrow">A little introduction</p>
+            <h2 id="about-title" class="section-title">
+              Curious by nature.<br><em>Creative by choice.</em>
+            </h2>
+          </div>
+
+          <div class="about-prose reveal" data-reveal-delay="1">
+            <p class="lead-copy">
+              I'm a graphic designer who enjoys turning raw concepts into clear, memorable visuals. I'm also a junior developer exploring how strong design thinking and front-end engineering reinforce one another.
+            </p>
+            <p class="muted-copy">
+              From poster composition and tonal grading to structured lines of code, I believe lasting craft comes from curiosity, deliberate practice, and a steady willingness to keep learning.
+            </p>
+          </div>
+
+          <dl class="spec-grid reveal" data-reveal-delay="2">
+            <div class="spec-item">
+              <dt class="mono-label">Based in</dt>
+              <dd>Indonesia</dd>
+            </div>
+            <div class="spec-item">
+              <dt class="mono-label">Design</dt>
+              <dd>Posters, photo editing, interfaces</dd>
+            </div>
+            <div class="spec-item">
+              <dt class="mono-label">Code</dt>
+              <dd>HTML, CSS, JavaScript, Python</dd>
+            </div>
+            <div class="spec-item">
+              <dt class="mono-label">Focus now</dt>
+              <dd>Modern JavaScript &amp; UI systems</dd>
+            </div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         02 / AREAS OF PRACTICE
+         =================================================================== -->
+    <section class="section work" id="work" aria-labelledby="work-title">
+      <div class="container">
+        <div class="work-header reveal">
+          <div class="work-header-left">
+            <span class="section-index">02 / Practice</span>
+            <h2 id="work-title" class="section-title">
+              Areas of <em>practice.</em>
+            </h2>
+          </div>
+
+          <div class="work-header-right">
+            <p class="muted-copy">
+              The disciplines I work across in visual design and front-end development. Full case studies are currently being documented.
+            </p>
+            <div class="filter-group" role="group" aria-label="Filter practice areas">
+              <button class="filter-btn is-active" type="button" data-filter="all" aria-pressed="true">
+                All <span>04</span>
+              </button>
+              <button class="filter-btn" type="button" data-filter="design" aria-pressed="false">
+                Design <span>03</span>
+              </button>
+              <button class="filter-btn" type="button" data-filter="development" aria-pressed="false">
+                Development <span>01</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="practice-grid" id="practiceGrid">
+          <!-- 01: Visual and Poster Design -->
+          <article class="practice-card card-wide reveal" id="practice-poster" data-category="design">
+            <div class="specimen specimen-poster" aria-hidden="true">
+              <div class="poster-grid-lines"></div>
+              <div class="poster-top-meta">
+                <span>SERIES 01</span>
+                <span>TYPOGRAPHIC COMPOSITION</span>
+              </div>
+              <div class="poster-headline">
+                <span class="poster-word-sans">FORM</span>
+                <span class="poster-word-serif">&amp; <em>feeling</em></span>
+              </div>
+              <div class="poster-ring"></div>
+              <div class="poster-bottom-meta">
+                <span>PRINT / DIGITAL</span>
+                <div class="ink-swatches">
+                  <i style="--swatch:#161618"></i>
+                  <i style="--swatch:#7d7870"></i>
+                  <i style="--swatch:#e8e4dc"></i>
+                  <i style="--swatch:#e05a3a"></i>
+                </div>
+              </div>
+            </div>
+
+            <div class="practice-meta">
+              <div class="practice-meta-top">
+                <span class="mono-label accent-label">01 / Visual design</span>
+                <span class="mono-label status-label">Case study in progress</span>
+              </div>
+              <h3>Visual &amp; Poster Design</h3>
+              <p class="muted-copy">Editorial composition, expressive typography, and structured visual storytelling.</p>
+              <div class="practice-footer">
+                <span class="mono-label">Adobe Photoshop</span>
+                <span class="practice-index-tag" aria-hidden="true">01</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- 02: Photo and Color Editing -->
+          <article class="practice-card card-narrow reveal" id="practice-photo" data-category="design" data-reveal-delay="1">
+            <div class="specimen specimen-photo" aria-hidden="true">
+              <div class="photo-field"></div>
+              <div class="photo-sun-disc"></div>
+              <div class="photo-title">
+                <span>GOLDEN</span>
+                <em>hour</em>
+              </div>
+              <svg class="photo-histogram" viewBox="0 0 260 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M0 62 C 28 58, 42 28, 72 34 C 98 39, 118 10, 146 16 C 176 22, 198 46, 224 40 C 242 36, 250 52, 260 62 Z" fill="rgba(243,241,236,0.16)" stroke="rgba(243,241,236,0.55)" stroke-width="1.2"/>
+                <path d="M0 62 C 36 52, 66 44, 102 22 C 132 4, 162 34, 196 42 C 224 48, 240 56, 260 62" stroke="#e05a3a" stroke-width="1.2" stroke-opacity="0.85"/>
+              </svg>
+              <div class="photo-telemetry">
+                <span>5600K</span>
+                <span>+0.7 EV</span>
+                <span>f/2.8</span>
+              </div>
+            </div>
+
+            <div class="practice-meta">
+              <div class="practice-meta-top">
+                <span class="mono-label accent-label">02 / Photography</span>
+                <span class="mono-label status-label">Case study in progress</span>
+              </div>
+              <h3>Photo &amp; Color Editing</h3>
+              <p class="muted-copy">Atmospheric color grading, tonal balance, and natural image refinement.</p>
+              <div class="practice-footer">
+                <span class="mono-label">Adobe Lightroom</span>
+                <span class="practice-index-tag" aria-hidden="true">02</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- 03: Interface Exploration -->
+          <article class="practice-card card-narrow reveal" id="practice-ui" data-category="design">
+            <div class="specimen specimen-ui" aria-hidden="true">
+              <div class="ui-board">
+                <div class="ui-board-head">
+                  <span>SYSTEM / 03</span>
+                  <span>GRID 12 COL</span>
+                </div>
+                <div class="ui-board-body">
+                  <div class="ui-type-tile">
+                    <span class="ui-aa">Aa</span>
+                    <span class="ui-scale-label">Display 01</span>
+                  </div>
+                  <div class="ui-comp-stack">
+                    <div class="ui-wire-row is-accent"></div>
+                    <div class="ui-wire-row"></div>
+                    <div class="ui-wire-split">
+                      <span></span>
+                      <span></span>
+                    </div>
+                  </div>
+                </div>
+                <div class="ui-board-foot">
+                  <span>8px</span>
+                  <span>16px</span>
+                  <span>32px</span>
+                  <span>64px</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="practice-meta">
+              <div class="practice-meta-top">
+                <span class="mono-label accent-label">03 / UI &amp; UX</span>
+                <span class="mono-label status-label">Case study in progress</span>
+              </div>
+              <h3>Interface Exploration</h3>
+              <p class="muted-copy">Clear layouts, disciplined spacing, and considered digital interactions.</p>
+              <div class="practice-footer">
+                <span class="mono-label">Figma</span>
+                <span class="practice-index-tag" aria-hidden="true">03</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- 04: Web Development -->
+          <article class="practice-card card-wide reveal" id="practice-code" data-category="development" data-reveal-delay="1">
+            <div class="specimen specimen-code" aria-hidden="true">
+              <div class="code-frame">
+                <div class="code-topbar">
+                  <span>craft.js</span>
+                  <span>ES2026</span>
+                </div>
+                <pre class="code-block"><code><span class="ln">01</span><span class="kw">const</span> craft = {
+<span class="ln">02</span>  design: <span class="str">"clarity &amp; composition"</span>,
+<span class="ln">03</span>  code:   <span class="str">"semantic &amp; responsive"</span>,
+<span class="ln">04</span>};
+<span class="ln">05</span>
+<span class="ln">06</span><span class="kw">export function</span> <span class="fn">create</span>(idea) {
+<span class="ln">07</span>  <span class="kw">return</span> { ...craft, outcome: idea };
+<span class="ln">08</span>}</code></pre>
+                <div class="code-statusbar">
+                  <span>UTF-8</span>
+                  <span>READY</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="practice-meta">
+              <div class="practice-meta-top">
+                <span class="mono-label accent-label">04 / Development</span>
+                <span class="mono-label status-label">Case study in progress</span>
+              </div>
+              <h3>Web Development</h3>
+              <p class="muted-copy">Translating visual systems into fast, accessible websites by building and iterating.</p>
+              <div class="practice-footer">
+                <span class="mono-label">HTML · CSS · JavaScript</span>
+                <span class="practice-index-tag" aria-hidden="true">04</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         03 / TOOLKIT
+         =================================================================== -->
+    <section class="section skills" id="skills" aria-labelledby="skills-title">
+      <div class="container skills-grid">
+        <div class="skills-intro reveal">
+          <span class="section-index">03 / Toolkit</span>
           <p class="eyebrow">Tools I work with</p>
-          <h2 id="skills-title">Learning.<br><em>Making.</em><br>Repeating.</h2>
-          <p class="body-muted">My toolkit keeps growing. These are the tools and technologies I'm currently using and learning.</p>
+          <h2 id="skills-title" class="section-title">
+            Learning.<br><em>Making.</em><br>Repeating.
+          </h2>
+          <p class="muted-copy">
+            My toolkit continues to evolve with every project. These are the primary tools and languages I work with and refine daily.
+          </p>
         </div>
-        <div class="skill-groups">
-          <div class="skill-group">
-            <h3 class="skill-group-title"><span>01</span> Design and visual</h3>
-            <ul class="skill-list">
-              <li><b>Adobe Photoshop</b><span>Image editing, compositing</span></li>
-              <li><b>Adobe Lightroom</b><span>Photo editing, color grading</span></li>
-              <li><b>Figma</b><span>UI design, prototyping</span></li>
+
+        <div class="skills-groups">
+          <div class="skill-category reveal">
+            <div class="skill-category-head">
+              <span class="mono-label">01</span>
+              <h3>Design &amp; Visual</h3>
+            </div>
+            <ul class="skill-rows">
+              <li class="skill-row">
+                <span class="skill-name">Adobe Photoshop</span>
+                <span class="skill-detail">Poster design, image editing &amp; compositing</span>
+                <span class="skill-stage mono-label">Core</span>
+              </li>
+              <li class="skill-row">
+                <span class="skill-name">Adobe Lightroom</span>
+                <span class="skill-detail">Photo editing, tonal control &amp; color grading</span>
+                <span class="skill-stage mono-label">Core</span>
+              </li>
+              <li class="skill-row">
+                <span class="skill-name">Figma</span>
+                <span class="skill-detail">Interface design, layout systems &amp; prototyping</span>
+                <span class="skill-stage mono-label">Active</span>
+              </li>
             </ul>
           </div>
-          <div class="skill-group">
-            <h3 class="skill-group-title"><span>02</span> Development</h3>
-            <ul class="skill-list">
-              <li><b>Python</b><span>Programming fundamentals</span></li>
-              <li><b>HTML and CSS</b><span>Web structure, styling</span></li>
-              <li><b>JavaScript</b><span>Currently learning</span></li>
+
+          <div class="skill-category reveal" data-reveal-delay="1">
+            <div class="skill-category-head">
+              <span class="mono-label">02</span>
+              <h3>Development</h3>
+            </div>
+            <ul class="skill-rows">
+              <li class="skill-row">
+                <span class="skill-name">HTML &amp; CSS</span>
+                <span class="skill-detail">Semantic architecture, responsive grids &amp; styling</span>
+                <span class="skill-stage mono-label">Active</span>
+              </li>
+              <li class="skill-row">
+                <span class="skill-name">Python</span>
+                <span class="skill-detail">Programming fundamentals &amp; problem solving</span>
+                <span class="skill-stage mono-label">Foundation</span>
+              </li>
+              <li class="skill-row">
+                <span class="skill-name">JavaScript</span>
+                <span class="skill-detail">Interactive DOM behavior &amp; modern syntax</span>
+                <span class="skill-stage mono-label is-accent">Learning</span>
+              </li>
             </ul>
           </div>
         </div>
       </div>
     </section>
 
-    <section class="statement section-shell reveal" aria-label="A note to myself">
-      <p>“The best way to learn<br>is to <em>keep creating.</em>”</p>
-      <span class="statement-credit">A note to myself, A.T.</span>
+    <!-- ===================================================================
+         MANIFESTO STATEMENT BAND
+         =================================================================== -->
+    <section class="statement-band reveal" aria-label="Personal note">
+      <div class="container statement-inner">
+        <span class="mono-label statement-kicker">Note to self</span>
+        <blockquote class="statement-quote">
+          “The best way to learn is to <em>keep creating.</em>”
+        </blockquote>
+        <cite class="mono-label statement-credit">— Annajmu Tsaqieb, A.T.</cite>
+      </div>
     </section>
 
-    <section class="contact section-shell reveal" id="contact" aria-labelledby="contact-title">
-      <div class="section-index">04 / Contact</div>
-      <div class="contact-main">
-        <p class="eyebrow">Have an idea in mind?</p>
-        <h2 id="contact-title">Let's make<br>something <em>matter.</em></h2>
-        <p class="body-large">Have a project or collaboration in mind, or just want to say hello? Send me an email.</p>
-        <a class="button button-primary contact-button" href="mailto:annajmu28@gmail.com">annajmu28@gmail.com</a>
-      </div>
-      <div class="contact-side">
-        <div>
-          <span class="side-label">Elsewhere</span>
-          <a href="https://www.instagram.com/annajmu.py/" target="_blank" rel="noopener noreferrer">Instagram <span aria-hidden="true">↗</span><span class="sr-only">(opens in a new tab)</span></a>
-          <a href="https://github.com/najmuu28" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span><span class="sr-only">(opens in a new tab)</span></a>
+    <!-- ===================================================================
+         04 / CONTACT
+         =================================================================== -->
+    <section class="section contact" id="contact" aria-labelledby="contact-title">
+      <div class="container section-grid">
+        <div class="section-rail reveal">
+          <span class="section-index">04 / Contact</span>
+          <p class="rail-note">Inquiries &amp; hello</p>
         </div>
-        <div><span class="side-label">Based in</span><p>Indonesia</p></div>
+
+        <div class="contact-content">
+          <div class="contact-primary reveal">
+            <p class="eyebrow">Have an idea in mind?</p>
+            <h2 id="contact-title" class="contact-title">
+              Let's make<br>something <em>matter.</em>
+            </h2>
+            <p class="lead-copy">
+              Have a project, creative collaboration, or junior role in mind — or simply want to say hello? Reach out directly by email.
+            </p>
+
+            <div class="contact-actions">
+              <a class="btn btn-primary" href="mailto:annajmu28@gmail.com">
+                <span>Send an email</span>
+                <span class="btn-arrow" aria-hidden="true">↗</span>
+              </a>
+              <button
+                class="btn btn-ghost"
+                id="copyEmailBtn"
+                type="button"
+                data-email="annajmu28@gmail.com"
+                aria-label="Copy email address annajmu28@gmail.com"
+              >
+                <span id="copyEmailText">Copy annajmu28@gmail.com</span>
+              </button>
+              <span class="sr-only" id="copyStatus" role="status" aria-live="polite"></span>
+            </div>
+          </div>
+
+          <div class="contact-aside reveal" data-reveal-delay="1">
+            <div class="contact-block">
+              <span class="mono-label">Elsewhere</span>
+              <ul class="social-list">
+                <li>
+                  <a href="https://www.instagram.com/annajmu.py/" target="_blank" rel="noopener noreferrer">
+                    <span>Instagram</span>
+                    <span class="external-arrow" aria-hidden="true">↗</span>
+                    <span class="sr-only">(opens in a new tab)</span>
+                  </a>
+                </li>
+                <li>
+                  <a href="https://github.com/najmuu28" target="_blank" rel="noopener noreferrer">
+                    <span>GitHub</span>
+                    <span class="external-arrow" aria-hidden="true">↗</span>
+                    <span class="sr-only">(opens in a new tab)</span>
+                  </a>
+                </li>
+              </ul>
+            </div>
+
+            <div class="contact-block">
+              <span class="mono-label">Location</span>
+              <p class="contact-detail">Indonesia · UTC+7 (WIB)</p>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
   </main>
 
-  <footer class="footer section-shell">
-    <a class="brand" href="#home">ANNAJMU <span>TSAQIEB</span></a>
-    <span class="footer-note">© <span id="year">2026</span> Annajmu Tsaqieb</span>
-    <a href="#home" class="back-top">Back to top</a>
+  <!-- =====================================================================
+       FOOTER
+       ===================================================================== -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <a class="brand" href="#home">
+        <span class="brand-mark" aria-hidden="true">A.T</span>
+        <span class="brand-name">Annajmu Tsaqieb</span>
+      </a>
+
+      <p class="mono-label footer-copy">
+        © <span id="year">2026</span> Annajmu Tsaqieb · All rights reserved
+      </p>
+
+      <a class="back-top mono-label" href="#home">
+        Back to top <span aria-hidden="true">↑</span>
+      </a>
+    </div>
   </footer>
 
   <script src="script.js" defer></script>

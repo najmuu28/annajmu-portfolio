@@ -1,20 +1,23 @@
 # Annajmu Tsaqieb: Portfolio Website
 
-A static, framework-free portfolio. Open index.html in a browser, or upload the folder to any static host.
+A static, framework-free editorial portfolio built with semantic HTML, custom CSS, and vanilla JavaScript. Open index.html in a browser or deploy the folder to any static host.
 
 ## Files
-- index.html: page structure and content
-- style.css: all styling. Colors and fonts are tokens in :root at the top
-- script.js: mobile menu, active nav link, scroll fade-in, portrait fallback
-- images/profile.jpg: your portrait (add this file, see below)
+- index.html: page structure, mixed typography specimens, and accessible landmarks
+- style.css: Obsidian Crimson dark (default) and Gallery Sheet light design tokens and responsive poster-grid layout
+- script.js: theme toggle, mobile drawer, active nav tracking, scroll progress, practice filter, palette swatch copy, email copy, Indonesia WIB clock, and portrait fallback
+- 404.html: matching Obsidian Crimson not-found page
+- images/profile.png: transparent-background portrait cutout (681 x 1121)
+- images/profile.jpg: original portrait photography (864 x 1184, used for Open Graph social preview)
 
-## Things to do
-1. Add your portrait at images/profile.jpg (about 680 x 880 px, JPG). Until then the page shows an A.T monogram.
-2. "Open to projects" in the hero is a status you control. Delete the <p class="floating-note"> line in index.html if it is not true.
-3. Project cards are practice areas with "Case study coming soon". When a real project is ready, turn the card into a link to its case study and replace the status text.
-4. Add a favicon of your own when you have a logo (the page currently uses an empty one).
+## Typography
+- Condensed display sans: Antonio
+- Editorial body sans: DM Sans
+- Editorial serif: Cormorant Garamond (regular and italic)
+- Signature accent: Alex Brush
+- Code and tabular time: IBM Plex Mono
 
 ## Editing
-- Email and social links: the Contact section of index.html
-- Colors: --purple, --purple-bright and --bg in style.css
-- Keep text contrast at 4.5:1 or higher if you change colors
+- Colors: edit :root and :root[data-theme="light"] tokens at the top of style.css, keeping text contrast at 4.5:1 or higher for normal text.
+- Email and social links: update the Contact banner in index.html.
+- Practice case studies: when a project is ready, link the card in the Selected Work section to its case study and update the "Case study in progress" label.

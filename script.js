@@ -1,10 +1,3 @@
-/**
- * Portfolio Interactions — Annajmu Tsaqieb
- * Modular, dependency-free vanilla JavaScript for navigation, theme switching,
- * scroll progress, reveal animations, practice filtering, local clock,
- * email copy feedback, and portrait fallback handling.
- */
-
 (() => {
   "use strict";
 
@@ -14,9 +7,35 @@
     light: "#f7f5f4",
   };
 
-  /* ------------------------------------------------------------------------
-     1. Theme Switcher (Dark Obsidian / Light Paper)
-     ------------------------------------------------------------------------ */
+  async function copyText(value) {
+    if (navigator.clipboard && window.isSecureContext) {
+      try {
+        await navigator.clipboard.writeText(value);
+        return true;
+      } catch (_) {
+        // Fall back to textarea copy when clipboard API is blocked.
+      }
+    }
+
+    const textarea = document.createElement("textarea");
+    textarea.value = value;
+    textarea.setAttribute("readonly", "");
+    textarea.style.position = "fixed";
+    textarea.style.opacity = "0";
+    document.body.appendChild(textarea);
+    textarea.select();
+
+    let copied = false;
+    try {
+      copied = document.execCommand("copy");
+    } catch (_) {
+      copied = false;
+    } finally {
+      textarea.remove();
+    }
+    return copied;
+  }
+
   function initThemeToggle() {
     const toggle = document.getElementById("themeToggle");
     const label = document.getElementById("themeLabel");
@@ -35,8 +54,7 @@
       }
     };
 
-    const currentTheme = document.documentElement.dataset.theme || "dark";
-    applyTheme(currentTheme);
+    applyTheme(document.documentElement.dataset.theme || "dark");
 
     toggle.addEventListener("click", () => {
       const nextTheme =
@@ -45,14 +63,11 @@
       try {
         localStorage.setItem(THEME_STORAGE_KEY, nextTheme);
       } catch (_) {
-        // Storage unavailable (e.g., restricted browsing mode)
+        // Ignore storage errors in restricted browsing contexts.
       }
     });
   }
 
-  /* ------------------------------------------------------------------------
-     2. Navigation Drawer & Active Section Tracking
-     ------------------------------------------------------------------------ */
   function initNavigation() {
     const menuToggle = document.getElementById("menuToggle");
     const nav = document.getElementById("nav");
@@ -65,7 +80,7 @@
       menuToggle.setAttribute("aria-expanded", String(isOpen));
       menuToggle.setAttribute(
         "aria-label",
-        isOpen ? "Close navigation" : "Open navigation"
+        isOpen ? "Close navigation menu" : "Open navigation menu"
       );
     };
 
@@ -94,7 +109,7 @@
       }
     });
 
-    const desktopMedia = window.matchMedia("(min-width: 821px)");
+    const desktopMedia = window.matchMedia("(min-width: 761px)");
     const handleMediaChange = (event) => {
       if (event.matches) setMenuOpen(false);
     };
@@ -102,7 +117,6 @@
       desktopMedia.addEventListener("change", handleMediaChange);
     }
 
-    // Highlight active section in navigation
     const sections = navLinks
       .map((link) => document.querySelector(link.getAttribute("href")))
       .filter(Boolean);
@@ -123,15 +137,12 @@
           });
         });
       },
-      { rootMargin: "-42% 0px -50% 0px" }
+      { rootMargin: "-40% 0px -50% 0px" }
     );
 
     sections.forEach((section) => sectionObserver.observe(section));
   }
 
-  /* ------------------------------------------------------------------------
-     3. Reading Scroll Progress Indicator
-     ------------------------------------------------------------------------ */
   function initScrollProgress() {
     const progressBar = document.getElementById("scrollProgress");
     if (!progressBar) return;
@@ -159,9 +170,6 @@
     updateProgress();
   }
 
-  /* ------------------------------------------------------------------------
-     4. Scroll Reveal Observer
-     ------------------------------------------------------------------------ */
   function initRevealObserver() {
     const elements = document.querySelectorAll(".reveal");
     if (elements.length === 0) return;
@@ -183,47 +191,87 @@
           observer.unobserve(entry.target);
         });
       },
-      { threshold: 0.12, rootMargin: "0px 0px -4% 0px" }
+      { threshold: 0.1, rootMargin: "0px 0px -4% 0px" }
     );
 
     elements.forEach((el) => revealObserver.observe(el));
   }
 
-  /* ------------------------------------------------------------------------
-     5. Practice Area Category Filter
-     ------------------------------------------------------------------------ */
   function initWorkFilter() {
     const grid = document.getElementById("practiceGrid");
     const filterButtons = Array.from(document.querySelectorAll(".filter-btn"));
-    const cards = Array.from(document.querySelectorAll(".practice-card"));
+    const cards = Array.from(document.querySelectorAll(".work-plate"));
+    const emptyState = document.getElementById("filterEmpty");
+    const resetBtn = document.getElementById("resetFilterBtn");
+    const statusRegion = document.getElementById("filterStatus");
     if (!grid || filterButtons.length === 0 || cards.length === 0) return;
+
+    const applyFilter = (selected) => {
+      grid.dataset.activeFilter = selected;
+
+      filterButtons.forEach((btn) => {
+        const active = (btn.dataset.filter || "all") === selected;
+        btn.classList.toggle("is-active", active);
+        btn.setAttribute("aria-pressed", String(active));
+      });
+
+      let visibleCount = 0;
+      cards.forEach((card) => {
+        const matches = selected === "all" || card.dataset.category === selected;
+        card.classList.toggle("is-hidden", !matches);
+        if (matches) {
+          visibleCount += 1;
+          card.classList.add("is-visible");
+        }
+      });
+
+      if (emptyState) {
+        emptyState.hidden = visibleCount > 0;
+      }
+
+      if (statusRegion) {
+        statusRegion.textContent =
+          selected === "all"
+            ? `Showing all ${visibleCount} disciplines.`
+            : `Showing ${visibleCount} ${selected} ${
+                visibleCount === 1 ? "discipline" : "disciplines"
+              }.`;
+      }
+    };
 
     filterButtons.forEach((button) => {
       button.addEventListener("click", () => {
-        const selected = button.dataset.filter || "all";
-        grid.dataset.activeFilter = selected;
+        applyFilter(button.dataset.filter || "all");
+      });
+    });
 
-        filterButtons.forEach((btn) => {
-          const active = btn === button;
-          btn.classList.toggle("is-active", active);
-          btn.setAttribute("aria-pressed", String(active));
-        });
+    if (resetBtn) {
+      resetBtn.addEventListener("click", () => applyFilter("all"));
+    }
+  }
 
-        cards.forEach((card) => {
-          const matches =
-            selected === "all" || card.dataset.category === selected;
-          card.classList.toggle("is-hidden", !matches);
-          if (matches) {
-            card.classList.add("is-visible");
-          }
-        });
+  function initPaletteSwatches() {
+    const swatches = Array.from(document.querySelectorAll(".palette-swatch"));
+    const hint = document.getElementById("swatchHint");
+    if (swatches.length === 0 || !hint) return;
+
+    const defaultHint = hint.textContent;
+    let resetTimer = null;
+
+    swatches.forEach((swatch) => {
+      swatch.addEventListener("click", async () => {
+        const hex = swatch.dataset.hex;
+        if (!hex) return;
+        const ok = await copyText(hex);
+        hint.textContent = ok ? `Copied ${hex}` : `Color ${hex}`;
+        window.clearTimeout(resetTimer);
+        resetTimer = window.setTimeout(() => {
+          hint.textContent = defaultHint;
+        }, 2000);
       });
     });
   }
 
-  /* ------------------------------------------------------------------------
-     6. Copy Email Interaction
-     ------------------------------------------------------------------------ */
   function initCopyEmail() {
     const button = document.getElementById("copyEmailBtn");
     const buttonText = document.getElementById("copyEmailText");
@@ -234,53 +282,22 @@
     const defaultLabel = buttonText.textContent;
     let resetTimer = null;
 
-    const showCopiedState = () => {
-      buttonText.textContent = "Email copied";
+    button.addEventListener("click", async () => {
+      const ok = await copyText(email);
+      buttonText.textContent = ok ? "Email copied" : email;
       if (statusRegion) {
-        statusRegion.textContent = `${email} copied to clipboard.`;
+        statusRegion.textContent = ok
+          ? `${email} copied to clipboard.`
+          : `Email address: ${email}`;
       }
       window.clearTimeout(resetTimer);
       resetTimer = window.setTimeout(() => {
         buttonText.textContent = defaultLabel;
         if (statusRegion) statusRegion.textContent = "";
       }, 2200);
-    };
-
-    const copyFallback = (value) => {
-      const textarea = document.createElement("textarea");
-      textarea.value = value;
-      textarea.setAttribute("readonly", "");
-      textarea.style.position = "fixed";
-      textarea.style.opacity = "0";
-      document.body.appendChild(textarea);
-      textarea.select();
-      try {
-        document.execCommand("copy");
-        showCopiedState();
-      } catch (_) {
-        buttonText.textContent = email;
-      } finally {
-        textarea.remove();
-      }
-    };
-
-    button.addEventListener("click", async () => {
-      if (navigator.clipboard && window.isSecureContext) {
-        try {
-          await navigator.clipboard.writeText(email);
-          showCopiedState();
-          return;
-        } catch (_) {
-          // Fall back below
-        }
-      }
-      copyFallback(email);
     });
   }
 
-  /* ------------------------------------------------------------------------
-     7. Live Local Time (Indonesia — WIB / Asia/Jakarta)
-     ------------------------------------------------------------------------ */
   function initLocalClock() {
     const timeEl = document.getElementById("clockTime");
     if (!timeEl) return;
@@ -307,9 +324,6 @@
     window.setInterval(updateClock, 30000);
   }
 
-  /* ------------------------------------------------------------------------
-     8. Portrait Image Fallback
-     ------------------------------------------------------------------------ */
   function initPortraitFallback() {
     const portraitCard = document.getElementById("portraitCard");
     const portraitImg = document.getElementById("portraitImg");
@@ -330,9 +344,6 @@
     }
   }
 
-  /* ------------------------------------------------------------------------
-     9. Footer Year
-     ------------------------------------------------------------------------ */
   function initCurrentYear() {
     const yearEl = document.getElementById("year");
     if (yearEl) {
@@ -340,14 +351,12 @@
     }
   }
 
-  /* ------------------------------------------------------------------------
-     Bootstrap
-     ------------------------------------------------------------------------ */
   initThemeToggle();
   initNavigation();
   initScrollProgress();
   initRevealObserver();
   initWorkFilter();
+  initPaletteSwatches();
   initCopyEmail();
   initLocalClock();
   initPortraitFallback();
